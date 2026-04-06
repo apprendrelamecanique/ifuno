@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storyboard pédagogique — Module IA · Karine</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:    #2563EB;
+  --blue-bg: #EFF6FF;
+  --green:   #059669;
+  --green-bg:#ECFDF5;
+  --amber:   #B45309;
+  --amber-bg:#FFFBEB;
+  --red:     #DC2626;
+  --ink:     #0F172A;
+  --ink2:    #334155;
+  --ink3:    #64748B;
+  --ink4:    #94A3B8;
+  --border:  #E2E8F0;
+  --surface: #F8FAFC;
+  --white:   #FFFFFF;
+  --font:    'DM Sans', sans-serif;
+  --mono:    'DM Mono', monospace;
+  --m1:      #2563EB;
+  --m1-bg:   #EFF6FF;
+  --m2:      #B45309;
+  --m2-bg:   #FFFBEB;
+  --m3:      #059669;
+  --m3-bg:   #ECFDF5;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+@media print {
+  body { padding: 16px; font-size: 11px; }
+  .no-print { display: none; }
+  .page-break { page-break-before: always; }
+  table { page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+}
+
+body {
+  font-family: var(--font);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 40px 24px 80px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrapper { max-width: 1100px; margin: 0 auto; }
+
+/* Header */
+.doc-header {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.doc-title { font-size: 24px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.doc-subtitle { font-size: 14px; color: var(--ink3); line-height: 1.6; max-width: 560px; }
+.doc-meta { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.meta-item {
+  font-size: 12px; font-family: var(--mono);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 20px; padding: 4px 12px;
+  color: var(--ink3); white-space: nowrap;
+}
+
+/* Moment separator */
+.moment-sep {
+  display: flex; align-items: center; gap: 12px;
+  margin: 36px 0 16px;
+}
+.moment-pill {
+  padding: 7px 18px; border-radius: 20px;
+  font-size: 13px; font-weight: 600;
+  white-space: nowrap;
+}
+.m1-pill { background: var(--m1-bg); color: var(--m1); border: 1px solid #BFDBFE; }
+.m2-pill { background: var(--m2-bg); color: var(--m2); border: 1px solid #FDE68A; }
+.m3-pill { background: var(--m3-bg); color: var(--m3); border: 1px solid #A7F3D0; }
+.moment-line { flex: 1; height: 1px; background: var(--border); }
+.moment-time { font-size: 12px; font-family: var(--mono); color: var(--ink4); }
+
+/* Screen card */
+.screen-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(15,23,42,.05);
+}
+.screen-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  flex-wrap: wrap;
+}
+.screen-num {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; font-family: var(--mono);
+  flex-shrink: 0;
+}
+.num-m1 { background: var(--m1-bg); color: var(--m1); }
+.num-m2 { background: var(--m2-bg); color: var(--m2); }
+.num-m3 { background: var(--m3-bg); color: var(--m3); }
+.screen-card-header h2 { font-size: 16px; font-weight: 600; color: var(--ink); flex: 1; }
+.badges-row { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.badge {
+  font-size: 11px; font-weight: 500;
+  padding: 3px 10px; border-radius: 20px;
+  font-family: var(--mono);
+}
+.b-acq  { background: var(--blue-bg);  color: var(--blue); }
+.b-enq  { background: var(--amber-bg); color: var(--amber); }
+.b-prod { background: var(--green-bg); color: var(--green); }
+.b-info { background: #F1F5F9; color: var(--ink3); border: 1px solid var(--border); }
+.b-ref  { background: #FEF2F2; color: var(--red); }
+
+/* Grid de colonnes */
+.screen-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+}
+.screen-grid-wide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.col {
+  padding: 18px 20px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.col:last-child { border-right: none; }
+.col-label {
+  font-size: 10px; font-weight: 600; font-family: var(--mono);
+  letter-spacing: .07em; text-transform: uppercase;
+  color: var(--ink4); margin-bottom: 9px;
+  display: flex; align-items: center; gap: 5px;
+}
+.col-label::before {
+  content: '';
+  width: 5px; height: 5px; border-radius: 50%;
+  background: currentColor; flex-shrink: 0;
+}
+.col-body {
+  font-size: 13px; color: var(--ink2); line-height: 1.68;
+}
+.col-body strong { font-weight: 600; color: var(--ink); }
+.col-body ul { margin-left: 14px; }
+.col-body ul li { margin-bottom: 5px; }
+.col-body .tag {
+  display: inline-block;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 4px; padding: 2px 7px;
+  font-size: 11px; font-family: var(--mono); color: var(--ink3);
+  margin: 2px 2px 2px 0;
+}
+.col-body .tag.blue { background: var(--blue-bg); color: var(--blue); border-color: #BFDBFE; }
+.col-body .tag.green { background: var(--green-bg); color: var(--green); border-color: #A7F3D0; }
+.col-body .tag.amber { background: var(--amber-bg); color: var(--amber); border-color: #FDE68A; }
+.col-body .tag.red { background: #FEF2F2; color: var(--red); border-color: #FECACA; }
+.col-full {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.col-full:last-child { border-bottom: none; }
+.ux-box {
+  background: #F0F4FF;
+  border: 1px solid #C7D7F9;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 12px; color: var(--ink2); line-height: 1.65;
+  margin-top: 4px;
+}
+.ux-box strong { font-weight: 600; color: var(--blue); }
+.feedback-note {
+  background: var(--green-bg);
+  border: 1px solid #A7F3D0;
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-size: 12px; color: var(--ink2); line-height: 1.65;
+  margin-top: 4px;
+}
+.feedback-note.adaptive {
+  background: var(--amber-bg); border-color: #FDE68A;
+}
+.row-last .col { border-bottom: none; }
+
+/* Action icons */
+.action-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin-bottom: 7px; font-size: 13px; color: var(--ink2);
+}
+.action-icon {
+  width: 20px; height: 20px; border-radius: 6px;
+  background: var(--surface); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; flex-shrink: 0; margin-top: 1px;
+}
+
+/* Legend */
+.legend {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px 24px;
+  margin-top: 40px; display: flex; flex-wrap: wrap; gap: 20px;
+}
+.legend-title { font-size: 12px; font-weight: 600; font-family: var(--mono); color: var(--ink4); letter-spacing: .06em; text-transform: uppercase; width: 100%; }
+.legend-item { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink2); }
+
+/* Print button */
+.print-btn {
+  position: fixed; bottom: 28px; right: 28px;
+  background: var(--ink); color: white;
+  border: none; border-radius: 10px;
+  padding: 11px 20px; font-size: 13px; font-weight: 500;
+  font-family: var(--font); cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,.2);
+  transition: all .2s;
+}
+.print-btn:hover { background: #1e2a3a; transform: translateY(-1px); }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- EN-TÊTE -->
+  <div class="doc-header">
+    <div>
+      <div class="doc-title">Storyboard pédagogique — Module IA · Karine</div>
+      <div class="doc-subtitle">Module de formation destiné à des enseignants et formateurs débutants ou prudents dans l'usage de l'IA. Objectif : analyser de manière critique l'IA en formation et prendre une décision pédagogique argumentée et transférable.</div>
+    </div>
+    <div class="doc-meta">
+      <span class="meta-item">Durée : 65 min</span>
+      <span class="meta-item">Modalité : distanciel asynchrone</span>
+      <span class="meta-item">Public : enseignants / formateurs</span>
+      <span class="meta-item">Écrans : 7 (6 activités + fin)</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       MOMENT 1
+  ══════════════════════════════════ -->
+  <div class="moment-sep">
+    <span class="moment-pill m1-pill">Moment 1 — Entrer dans le problème</span>
+    <div class="moment-line"></div>
+    <span class="moment-time">13 min</span>
+  </div>
+
+  <!-- ÉCRAN 1 -->
+  <div class="screen-card">
+    <div class="screen-card-header">
+      <div class="screen-num num-m1">01</div>
+      <h2>Introduction et cadrage</h2>
+      <div class="badges-row">
+        <span class="badge b-acq">Acquisition</span>
+        <span class="badge b-info">Information</span>
+        <span class="badge b-info">⏱ 3 min</span>
+      </div>
+    </div>
+
+    <div class="col-full">
+      <div class="col-label" style="color:var(--blue)">Objectif pédagogique</div>
+      <div class="col-body">Contextualiser l'usage de l'IA en formation · susciter l'engagement · mobiliser les représentations initiales de l'apprenant</div>
+    </div>
+
+    <div class="screen-grid">
+      <div class="col">
+        <div class="col-label">Contenu affiché</div>
+        <div class="col-body">
+          <ul>
+            <li><strong>Question centrale :</strong> « Peut-on intégrer l'IA dans une formation sans compromettre la qualité pédagogique ? »</li>
+            <li>Présentation du contexte : essor de l'IA en formation, tensions entre gain de temps, qualité et éthique</li>
+            <li><strong>5 objectifs du module</strong> listés (identifier, analyser, comparer, décider, transférer)</li>
+            <li>Durée estimée · modalité · structure en 3 moments</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-label">Actions de l'apprenant</div>
+        <div class="col-body">
+          <div class="action-item"><div class="action-icon">👁</div>Lire la question centrale et le contexte</div>
+          <div class="action-item"><div class="action-icon">🧠</div>Activer ses représentations initiales sur l'IA</div>
+          <div class="action-item"><div class="action-icon">▶</div>Cliquer sur « Commencer le module »</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-label">Feedback / retour système</div>
+        <div class="col-body">
+          <div class="feedback-note">Aucun feedback évaluatif à ce stade.<br>Activité d'engagement pur : l'écran doit créer de la curiosité et préparer cognitivement l'apprenant sans surcharger.</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-grid row-last">
+      <div class="col" style="grid-column:1/-1;border-right:none">
+        <div class="col-label" style="color:#4F46E5">Design UX</div>
+        <div class="ux-box">
+          <strong>Mise en page :</strong> Hero visuel centré avec la question centrale en grand format typographique. Bandeau de contexte léger (fond dégradé doux bleu→vert). Liste des 5 objectifs avec numéros colorés. Bouton CTA principal « Commencer le module → » en bas à droite.<br>
+          <strong>Éléments visuels :</strong> icône ou illustration minimaliste IA + pédagogie. Barre de progression (0%). Badges durée et modalité.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÉCRAN 2 -->
+  <div class="screen-card">
+    <div class="screen-card-header">
+      <div class="screen-num num-m1">02</div>
+      <h2>Le dilemme de Karine — Situation-problème</h2>
+      <div class="badges-row">
+        <span class="badge b-enq">Enquête</span>
+        <span class="badge b-info">Interaction · Réflexion</span>
+        <span class="badge b-info">⏱ 10 min</span>
+      </div>
+    </div>
+
+    <div class="col-full">
+      <div class="col-label" style="color:var(--blue)">Objectif pédagogique</div>
+      <div class="col-body">Plonger l'apprenant dans une situation authentique · susciter un conflit socio-cognitif · mobiliser les représentations initiales · formuler une première position argumentée</div>
+    </div>
+
+    <div class="screen-grid">
+      <div class="col">
+        <div class="col-label">Contenu affiché</div>
+        <div class="col-body">
+          <ul>
+            <li><strong>Encadré narratif Karine :</strong> formatrice hybride · 3 jours pour concevoir un module · planning surchargé · un collègue lui suggère l'IA générative</li>
+            <li>Tensions explicites : gain de temps vs qualité pédagogique vs éthique</li>
+            <li><strong>3 options radio :</strong><br>A) Utiliser l'IA + retravailler ensuite<br>B) Refuser l'IA<br>C) Usage encadré avec validation</li>
+            <li>Zone de texte libre : « Justifiez votre position »</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-label">Actions de l'apprenant</div>
+        <div class="col-body">
+          <div class="action-item"><div class="action-icon">📖</div>Lire la situation de Karine</div>
+          <div class="action-item"><div class="action-icon">🔘</div>Sélectionner une option radio (choix unique)</div>
+          <div class="action-item"><div class="action-icon">✍</div>Rédiger une justification courte (zone de texte libre)</div>
+          <div class="action-item"><div class="action-icon">▶</div>Cliquer « Voir le feedback »</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-label">Feedback / retour système</div>
+        <div class="col-body">
+          <div class="feedback-note adaptive">
+            <strong>Feedback adaptatif — 3 variantes selon le choix :</strong><br><br>
+            <strong>Option A :</strong> Valide la tension temps/qualité · questionne la transparence et le risque de biais non détectés<br><br>
+            <strong>Option B :</strong> Valide la vigilance éthique · invite à nuancer (tous les usages ne se valent pas)<br><br>
+            <strong>Option C :</strong> Valide la posture nuancée · invite à préciser les conditions concrètes de l'encadrement<br><br>
+            Chaque feedback se termine par une question ouverte pour préparer l'activité suivante.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-grid row-last">
+      <div class="col" style="grid-column:1/-1;border-right:none">
+        <div class="col-label" style="color:#4F46E5">Design UX</div>
+        <div class="ux-box">
+          <strong>Mise en page :</strong> Encadré narratif Karine avec bordure gauche bleue (style citation/situation). 3 options radio en cards cliquables (border-color change au survol et à la sélection). Zone textarea avec placeholder orientant. Bouton « Voir le feedback » apparaît grisé tant qu'aucun choix n'est effectué.<br>
+          <strong>Feedback :</strong> Bloc vert expandable sous les choix, avec 3 sections : ✓ Points forts · ↗ À approfondir · Question ouverte (fond bleu clair, bordure gauche).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       MOMENT 2
+  ══════════════════════════════════ -->
+  <div class="moment-sep">
+    <span class="moment-pill m2-pill">Moment 2 — Analyser l'IA de manière critique</span>
+    <div class="moment-line"></div>
+    <span class="moment-time">30 min</span>
+  </div>
+
+  <!-- ÉCRAN 3 -->
+  <div class="screen-card">
+    <div class="screen-card-header">
+      <div class="screen-num num-m2">03</div>
+      <h2>Analyse des risques — Contenu généré par IA</h2>
+      <div class="badges-row">
+        <span class="badge b-enq">Enquête</span>
+        <span class="badge b-info">Interaction · Analyse</span>
+        <span class="badge b-info">⏱ 15 min</span>
+      </div>
+    </div>
+
+    <div class="col-full">
+      <div class="col-label" style="color:var(--blue)">Objectif pédagogique</div>
+      <div class="col-body">Développer la capacité d'analyse critique d'un contenu IA · identifier erreurs, biais, lacunes pédagogiques · construire une posture de vérification systématique</div>
+    </div>
+
+    <div class="screen-grid">
+      <div class="col">
+        <div class="col-label">Contenu affiché</div>
+        <div class="col-body">
+          <ul>
+            <li><strong>Bloc IA (fond ambre) :</strong> extrait pédagogique volontairement imparfait sur « communication interculturelle » — contenu générique, stéréotypes culturels (Asie/Europe), absence d'objectifs, niveau simplifié, pas d'activités</li>
+            <li><strong>Grille de 6 critères à cocher :</strong><br>
+              · Contenu générique / non contextualisé<br>
+              · Biais de stéréotypage culturel<br>
+              · Absence d'objectifs pédagogiques<br>
+              · Niveau de langue inadapté<br>
+              · Aucune activité proposée<br>
+              · Sources et références absentes</li>
+            <li>Zone texte : « Quel problème vous semble le plus critique ? »</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-label">Actions de l'apprenant</div>
+        <div class="col-body">
+          <div class="action-item"><div class="action-icon">📄</div>Lire le contenu IA fourni</div>
+          <div class="action-item"><div class="action-icon">☑</div>Cocher les problèmes identifiés dans la grille (choix multiples)</div>
+          <div class="action-item"><div class="action-icon">✍</div>Rédiger son analyse du problème le plus critique</div>
+          <div class="action-item"><div class="action-icon">▶</div>Cliquer « Voir le feedback »</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-label">Feedback / retour système</div>
+        <div class="col-body">
+          <div class="feedback-note">
+            <strong>Feedback unique (non adaptatif) :</strong><br><br>
+            Révèle que les 6 problèmes sont tous présents (volontairement). Pointe les 2 plus critiques : biais de stéréotypage + absence d'objectifs. Formule la <em>règle d'or</em> : double vérification factuelle ET pédagogique. Pose la question : « Si vous étiez Karine, combien de temps faudrait-il pour corriger ce contenu ? »
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-grid row-last">
+      <div class="col" style="grid-column:1/-1;border-right:none">
+        <div class="col-label" style="color:#4F46E5">Design UX</div>
+        <div class="ux-box">
+          <strong>Mise en page :</strong> Bloc contenu IA identifié visuellement (fond ambre, étiquette « Contenu généré par IA »). Grille de cases à cocher en cards avec style visuel coché/non coché (vert + icône check). Zone texte courte. Compteur visible : « X / 6 problèmes identifiés ».<br>
+          <strong>Interactions :</strong> Les cases cochées s'animent (fond vert, bordure verte). Le feedback s'affiche en bas après validation et inclut le récapitulatif des réponses.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÉCRAN 4 -->
+  <div class="screen-card">
+    <div class="screen-card-header">
+      <div class="screen-num num-m2">04</div>
+      <h2>Analyse des opportunités — Tableau comparatif</h2>
+      <div class="badges-row">
+        <span class="badge b-enq">Enquête</span>
+        <span class="badge b-info">Interaction · Comparaison</span>
+        <span class="badge b-info">⏱ 15 min</span>
+      </div>
+    </div>
+
+    <div class="col-full">
+      <div class="col-label" style="color:var(--blue)">Objectif pédagogique</div>
+      <div class="col-body">Dépasser une vision uniquement critique de l'IA · identifier ses apports réels · définir les conditions d'un usage pertinent · adopter une posture équilibrée (ni naïve, ni réfractaire)</div>
+    </div>
+
+    <div class="screen-grid">
+      <div class="col">
+        <div class="col-label">Contenu affiché</div>
+        <div class="col-body">
+          <ul>
+            <li>Consigne de comparaison : même formation, deux scénarios</li>
+            <li><strong>Tableau à compléter — 4 lignes × 3 colonnes :</strong><br>
+              Critères : Temps de conception · Qualité pédagogique · Adaptation au public · Risques éthiques<br>
+              Colonnes : Critère · Scénario A (sans IA) · Scénario B (avec IA encadrée)</li>
+            <li>Zone texte : « Dans quelles conditions l'usage de l'IA est-il pertinent ? »</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-label">Actions de l'apprenant</div>
+        <div class="col-body">
+          <div class="action-item"><div class="action-icon">📊</div>Lire les deux scénarios</div>
+          <div class="action-item"><div class="action-icon">✍</div>Compléter les cellules du tableau (8 champs de saisie)</div>
+          <div class="action-item"><div class="action-icon">💡</div>Formuler 2-3 conditions d'usage pertinent</div>
+          <div class="action-item"><div class="action-icon">▶</div>Cliquer « Voir le feedback »</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-label">Feedback / retour système</div>
+        <div class="col-body">
+          <div class="feedback-note">
+            <strong>Feedback unique :</strong><br><br>
+            Rappelle les éléments clés d'un comparatif équilibré. Formule les <em>3 conditions fondamentales</em> : objectifs définis avant l'IA · chaque contenu validé et adapté · usage transparent et documenté. Question ouverte sur la condition la plus difficile à tenir dans son contexte.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-grid row-last">
+      <div class="col" style="grid-column:1/-1;border-right:none">
+        <div class="col-label" style="color:#4F46E5">Design UX</div>
+        <div class="ux-box">
+          <strong>Mise en page :</strong> Tableau HTML interactif avec colonnes A et B colorées différemment (neutre vs bleu léger). Cellules cliquables qui deviennent éditables (input inline). En-têtes de colonne avec icône.<br>
+          <strong>Interaction :</strong> Les cellules vides sont mises en évidence. Le bouton de validation s'active une fois les cellules remplies. Le feedback inclut un résumé des réponses correctes en comparaison.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       MOMENT 3
+  ══════════════════════════════════ -->
+  <div class="moment-sep">
+    <span class="moment-pill m3-pill">Moment 3 — Décider et transférer</span>
+    <div class="moment-line"></div>
+    <span class="moment-time">22 min</span>
+  </div>
+
+  <!-- ÉCRAN 5 -->
+  <div class="screen-card">
+    <div class="screen-card-header">
+      <div class="screen-num num-m3">05</div>
+      <h2>Prise de décision pédagogique argumentée</h2>
+      <div class="badges-row">
+        <span class="badge b-prod">Production</span>
+        <span class="badge b-info">Interaction · Décision</span>
+        <span class="badge b-info">⏱ 15 min</span>
+      </div>
+    </div>
+
+    <div class="col-full">
+      <div class="col-label" style="color:var(--blue)">Objectif pédagogique</div>
+      <div class="col-body">Mobiliser les analyses précédentes pour formuler une décision professionnelle argumentée · synthétiser risques et opportunités · adopter une posture nuancée et justifiée</div>
+    </div>
+
+    <div class="screen-grid">
+      <div class="col">
+        <div class="col-label">Contenu affiché</div>
+        <div class="col-body">
+          <ul>
+            <li><strong>Rappel de la situation Karine</strong> (encadré condensé)</li>
+            <li><strong>3 stratégies à choisir :</strong><br>
+              A) Ne pas utiliser l'IA — conception artisanale<br>
+              B) Usage encadré — trame IA + validation systématique<br>
+              C) Intégration large — IA centrale + transparence</li>
+            <li>Zone texte longue : « Rédigez votre décision argumentée » avec guide de structure (choix · justification · conditions · risques)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-label">Actions de l'apprenant</div>
+        <div class="col-body">
+          <div class="action-item"><div class="action-icon">🔘</div>Choisir une stratégie (radio)</div>
+          <div class="action-item"><div class="action-icon">✍</div>Rédiger son argumentation structurée</div>
+          <div class="action-item"><div class="action-icon">✅</div>Auto-vérifier avec la grille de critères (4 cases facultatives)</div>
+          <div class="action-item"><div class="action-icon">▶</div>Cliquer « Voir le feedback »</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-label">Feedback / retour système</div>
+        <div class="col-body">
+          <div class="feedback-note adaptive">
+            <strong>Feedback adaptatif — 3 variantes :</strong><br><br>
+            <strong>Option A :</strong> Valide la légitimité du refus · questionne la gestion des contraintes pratiques · demande quelles formations excluent définitivement l'IA<br><br>
+            <strong>Option B :</strong> Valide l'excellence du positionnement · demande de préciser qui valide et comment, et comment informer les apprenants<br><br>
+            <strong>Option C :</strong> Valide l'innovation et la transparence · questionne les garde-fous concrets face à l'intégration large
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-grid row-last">
+      <div class="col" style="grid-column:1/-1;border-right:none">
+        <div class="col-label" style="color:#4F46E5">Design UX</div>
+        <div class="ux-box">
+          <strong>Mise en page :</strong> Encadré Karine condensé en haut. 3 options radio en cards avec icônes distinctives. Grande zone textarea avec guide de structure visible (placeholder structuré en 4 points). Grille d'auto-vérification optionnelle (4 cases vertes).<br>
+          <strong>Progressivité :</strong> Le bouton de feedback s'active seulement après sélection + minimum 50 caractères dans le texte, incitant à une vraie argumentation.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÉCRAN 6 -->
+  <div class="screen-card">
+    <div class="screen-card-header">
+      <div class="screen-num num-m3">06</div>
+      <h2>Transfert à la pratique professionnelle</h2>
+      <div class="badges-row">
+        <span class="badge b-prod">Production</span>
+        <span class="badge b-info">Réflexion · Transfert</span>
+        <span class="badge b-info">⏱ 7 min</span>
+      </div>
+    </div>
+
+    <div class="col-full">
+      <div class="col-label" style="color:var(--blue)">Objectif pédagogique</div>
+      <div class="col-body">Transférer les apprentissages dans son propre contexte professionnel · définir un usage concret et réaliste de l'IA · développer une posture réflexive et autonome</div>
+    </div>
+
+    <div class="screen-grid">
+      <div class="col">
+        <div class="col-label">Contenu affiché</div>
+        <div class="col-body">
+          <ul>
+            <li>Consigne de transfert en 3 questions guidées</li>
+            <li><strong>Q1 :</strong> Dans quel contexte de votre pratique envisagez-vous d'utiliser l'IA ?</li>
+            <li><strong>Q2 :</strong> Quelles conditions mettrez-vous en place pour un usage responsable ?</li>
+            <li><strong>Q3 :</strong> Quel indicateur vous permettra d'évaluer la pertinence de cet usage ?</li>
+            <li>Encadré-guide : définition d'un bon transfert (spécifique · réaliste · mesurable)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-label">Actions de l'apprenant</div>
+        <div class="col-body">
+          <div class="action-item"><div class="action-icon">✍</div>Répondre aux 3 questions (3 zones de texte)</div>
+          <div class="action-item"><div class="action-icon">🔍</div>Vérifier la qualité de son plan avec le guide SRM</div>
+          <div class="action-item"><div class="action-icon">▶</div>Cliquer « Terminer le module »</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-label">Feedback / retour système</div>
+        <div class="col-body">
+          <div class="feedback-note">
+            <strong>Feedback de clôture :</strong><br><br>
+            Félicite la complétion du parcours. Rappelle les 3 critères d'un transfert réussi. Formule la posture finale à cultiver (analyser · questionner · décider avec arguments). Question de clôture : « Si vous deviez conseiller un collègue en une phrase… »<br><br>
+            <em>Pas d'évaluation, seulement de l'encouragement et de la consolidation.</em>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-grid row-last">
+      <div class="col" style="grid-column:1/-1;border-right:none">
+        <div class="col-label" style="color:#4F46E5">Design UX</div>
+        <div class="ux-box">
+          <strong>Mise en page :</strong> 3 blocs questions numérotés avec zone de saisie chacun. Encadré guide « SRM » (Spécifique · Réaliste · Mesurable) en info-card bleue. Barre de progression à 100%.<br>
+          <strong>Micro-interaction :</strong> À mesure que l'apprenant remplit les 3 zones, une icône de validation apparaît à côté de chaque question complétée. Le bouton final change d'état (pulsation légère) quand tout est rempli.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÉCRAN 7 — FIN -->
+  <div class="screen-card">
+    <div class="screen-card-header">
+      <div class="screen-num num-m3">07</div>
+      <h2>Écran de fin — Récapitulatif du parcours</h2>
+      <div class="badges-row">
+        <span class="badge b-info">Synthèse</span>
+        <span class="badge b-info">Information</span>
+      </div>
+    </div>
+
+    <div class="col-full">
+      <div class="col-label" style="color:var(--blue)">Objectif pédagogique</div>
+      <div class="col-body">Consolider le sentiment de compétence · valoriser le parcours accompli · inciter à recommencer pour explorer d'autres positions</div>
+    </div>
+
+    <div class="screen-grid">
+      <div class="col">
+        <div class="col-label">Contenu affiché</div>
+        <div class="col-body">
+          <ul>
+            <li>Icône de validation (cercle vert + coche)</li>
+            <li>Titre : « Module complété ! »</li>
+            <li><strong>3 métriques :</strong> Durée totale · Activités complétées · Feedbacks reçus</li>
+            <li>Rappel de la progression : Comprendre → Analyser → Décider → Transférer</li>
+            <li>Bouton « Recommencer » (secondaire)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-label">Actions de l'apprenant</div>
+        <div class="col-body">
+          <div class="action-item"><div class="action-icon">👁</div>Consulter son récapitulatif</div>
+          <div class="action-item"><div class="action-icon">↺</div>Recommencer le module (optionnel)</div>
+          <div class="action-item"><div class="action-icon">📤</div>Partager / télécharger ses réponses (optionnel, si LMS)</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-label">Feedback / retour système</div>
+        <div class="col-body">
+          <div class="feedback-note">
+            Aucun feedback évaluatif. Écran de valorisation uniquement. En contexte LMS : envoi automatique d'un rapport de complétion au formateur (activités réalisées + réponses saisies).
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-grid row-last">
+      <div class="col" style="grid-column:1/-1;border-right:none">
+        <div class="col-label" style="color:#4F46E5">Design UX</div>
+        <div class="ux-box">
+          <strong>Mise en page :</strong> Composition centrée, aérée. Cercle vert animé (micro-animation de complétion). 3 cartes métriques en grille. Breadcrumb de progression en ligne (Comprendre → Analyser → Décider → Transférer). Bouton secondaire « Recommencer » sans hiérarchie visuelle forte.<br>
+          <strong>Ton :</strong> Chaleureux, valorisant, sobre. Pas de gamification excessive.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LÉGENDE -->
+  <div class="legend">
+    <div class="legend-title">Légende</div>
+    <div class="legend-item"><span class="badge b-acq">Acquisition</span> Réception passive d'information</div>
+    <div class="legend-item"><span class="badge b-enq">Enquête</span> Analyse et investigation active</div>
+    <div class="legend-item"><span class="badge b-prod">Production</span> Création, décision, transfert</div>
+    <div class="legend-item" style="font-size:12px;color:var(--ink2)">⬛ Feedback statique : réponse unique quel que soit le choix</div>
+    <div class="legend-item" style="font-size:12px;color:var(--amber)">⬛ Feedback adaptatif : réponse différente selon le choix (écrans 2 et 5)</div>
+    <div class="legend-item" style="font-size:12px;color:var(--ink3)">SRM = Spécifique · Réaliste · Mesurable (critères de transfert)</div>
+  </div>
+
+</div>
+
+<button class="btn no-print" onclick="window.print()" style="position:fixed;bottom:28px;right:28px;background:#0F172A;color:white;border:none;border-radius:10px;padding:11px 20px;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2)">Imprimer / PDF</button>
+
+</body>
+</html>
